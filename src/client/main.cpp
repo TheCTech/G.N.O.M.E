@@ -151,9 +151,11 @@ void setup() {
     uuid = WiFi.macAddress();
     Serial.println("Client started with uuid: " + uuid);
 
-    servo.attach(SERVO_PIN, 544, 2400);
-
+    // Set the start angle before attach(), so the first pulse is already 90.
+    // Otherwise attach() starts at the library default (1500 us, ~93 deg)
+    // and the head makes an extra jump on every power-up.
     servo.write(90);
+    servo.attach(SERVO_PIN, 544, 2400);
 
     setupSetup();
 }
